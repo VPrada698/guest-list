@@ -1,0 +1,51 @@
+body {
+  font-family: 'Segoe UI', sans-serif;
+  background: #f9f9f9;
+  margin: 40px;
+  color: #333;
+}
+h1 {
+  text-align: center;
+  color: #7B638D;
+}
+table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-top: 20px;
+  background: #fff;
+  box-shadow: 0 2px 6px rgba(193, 178, 213, 0.5); /* #C1B2D5 */
+}
+th, td {
+  border: 1px solid #C1B2D5;
+  padding: 10px;
+  text-align: center;
+}
+th {
+  background: #9C8BA9;
+  color: white;
+}
+tr:nth-child(even) {
+  background: #CFC5DD;
+}
+.totales {
+  margin-top: 20px;
+  font-size: 18px;
+  text-align: right;
+}
+.checkbox {
+  transform: scale(1.2);
+}
+.btn {
+  display: block;
+  margin: 20px auto;
+  padding: 10px 20px;
+  background: #8A7699;
+  color: white;
+  border: none;
+  border-radius: 5px;
+  cursor: pointer;
+  font-size: 16px;
+}
+.btn:hover {
+  background: #7B638D;
+}

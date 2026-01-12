@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Lista de familias invitadas XV</title>
+  <link rel="stylesheet" href="guests.css">
+</head>
+<body>
+  <h1>🎀 Lista de familias invitadas XV 🎀</h1>
+
+  <div style="text-align:center;">
+    <button class="btn" onclick="agregarFamilia()">➕ Agregar familia</button>
+  </div>
+
+  <table id="tablaFamilias">
+    <thead>
+      <tr>
+        <th>#</th>
+        <th>Nombre de la familia</th>
+        <th># Pases (Adultos + Niños)</th>
+        <th>Adultos</th>
+        <th>Niños</th>
+        <th>Bebés</th>
+        <th>Save the Date</th>
+        <th>Invitación</th>
+        <th>Confirmación</th>
+        <th>Acciones</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td>1</td>
+        <td contenteditable="true">Familia López</td>
+        <td>3</td>
+        <td contenteditable="true">2</td>
+        <td contenteditable="true">1</td>
+        <td contenteditable="true">0</td>
+        <td><input type="checkbox" class="checkbox"></td>
+        <td><input type="checkbox" class="checkbox"></td>
+        <td>
+          <select>
+            <option>Pendiente</option>
+            <option>Asistirá</option>
+            <option>No asistirá</option>
+          </select>
+        </td>
+        <td><button onclick="eliminarFamilia(this)">❌ Eliminar</button></td>
+      </tr>
+    </tbody>
+  </table>
+
+  <div class="totales">
+    <p>Total adultos: <span id="totalAdultos">0</span></p>
+    <p>Total niños: <span id="totalNinos">0</span></p>
+    <p>Total bebés: <span id="totalBebes">0</span></p>
+    <p>Total pases: <span id="totalPases">0</span></p>
+  </div>
+
+  <script>
+    function actualizarTotales() {
+      let filas = document.querySelectorAll("#tablaFamilias tbody tr");
+      let totalAdultos = 0, totalNinos = 0, totalBebes = 0, totalPases = 0;
+
+      filas.forEach(fila => {
+        let adultos = parseInt(fila.cells[3].innerText) || 0;
+        let ninos = parseInt(fila.cells[4].innerText) || 0;
+        let bebes = parseInt(fila.cells[5].innerText) || 0;
+
+        // 🔹 Calcular pases automáticamente
+        let pases = adultos + ninos;
+        fila.cells[2].innerText = pases;
+
+        totalPases += pases;
+        totalAdultos += adultos;
+        totalNinos += ninos;
+        totalBebes += bebes;
+      });
+
+      document.getElementById("totalAdultos").innerText = totalAdultos;
+      document.getElementById("totalNinos").innerText = totalNinos;
+      document.getElementById("totalBebes").innerText = totalBebes;
+      document.getElementById("totalPases").innerText = totalPases;
+
+      guardarDatos();
+      reenumerar();
+    }
+
+    function reenumerar() {
+      const filas = document.querySelectorAll("#tablaFamilias tbody tr");
+      let i = 1;
+      filas.forEach(f => f.cells[0].innerText = i++);
+    }
+
+    function agregarFamilia() {
+      let tabla = document.querySelector("#tablaFamilias tbody");
+      let nuevaFila = tabla.insertRow();
+
+      nuevaFila.innerHTML = `
+        <td></td>
+        <td contenteditable="true">Nombre de la familia</td>
+        <td>1</td>
+        <td contenteditable="true">1</td>
+        <td contenteditable="true">0</td>
+        <td contenteditable="true">0</td>
+        <td><input type="checkbox" class="checkbox"></td>
+        <td><input type="checkbox" class="checkbox"></td>
+        <td>
+          <select>
+            <option>Pendiente</option>
+            <option>Asistirá</option>
+            <option>No asistirá</option>
+          </select>
+        </td>
+        <td><button onclick="eliminarFamilia(this)">❌ Eliminar</button></td>
+      `;
+
+      nuevaFila.querySelectorAll("td[contenteditable]").forEach(cell => {
+        cell.addEventListener("input", actualizarTotales);
+      });
+
+      actualizarTotales();
+    }
+
+    function eliminarFamilia(boton) {
+      let fila = boton.closest("tr");
+      fila.remove();
+      actualizarTotales();
+    }
+
+    function borrarTodo() {
+      if (confirm("¿Seguro que quieres borrar toda la lista?")) {
+        document.querySelector("#tablaFamilias tbody").innerHTML = "";
+        actualizarTotales();
+        localStorage.removeItem("familiasXV");
+      }
+    }
+
+    // Guardar tabla en LocalStorage
+    function guardarDatos() {
+      let tablaHTML = document.querySelector("#tablaFamilias tbody").innerHTML;
+      localStorage.setItem("familiasXV", tablaHTML);
+    }
+
+    // Cargar tabla desde LocalStorage
+    function cargarDatos() {
+      let datos = localStorage.getItem("familiasXV");
+      if (datos) {
+        document.querySelector("#tablaFamilias tbody").innerHTML = datos;
+
+        document.querySelectorAll("#tablaFamilias tbody tr td[contenteditable]")
+          .forEach(cell => cell.addEventListener("input", actualizarTotales));
+      }
+      actualizarTotales();
+    }
+
+    window.onload = cargarDatos;
+  </script>
+</body>
+</html>
